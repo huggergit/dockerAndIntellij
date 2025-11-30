@@ -1,0 +1,35 @@
+# Server configuration
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+
+# Database configuration
+database:
+  driverClass: org.postgresql.Driver
+  user: ${DB_USER:-dropwizard}
+  password: ${DB_PASSWORD:-dropwizard_dev_pass}
+  url: jdbc:postgresql://${DB_HOST:-localhost}:${DB_PORT:-5432}/${DB_NAME:-dropwizard_dev}
+  properties:
+    charSet: UTF-8
+  maxWaitForConnection: 1s
+  validationQuery: "SELECT 1"
+  minSize: 8
+  maxSize: 32
+  checkConnectionWhileIdle: true
+  checkConnectionOnBorrow: true
+
+# Logging configuration
+logging:
+  level: INFO
+  loggers:
+    com.example.demo: DEBUG
+    org.hibernate.SQL: DEBUG
+  appenders:
+    - type: console
+      threshold: ALL
+      timeZone: UTC
+      target: stdout
